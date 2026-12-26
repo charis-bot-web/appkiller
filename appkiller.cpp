@@ -22,7 +22,7 @@ int main()
     cin >> totalRAM;
     int usedRAM = 0;
 
-    // take the open apps and add up their RAM
+
     for (int i = 0; i < totalapps; i++)
     {
         cout << "enter name, RAM and score: ";
@@ -38,7 +38,7 @@ int main()
 
     cout << "used RAM: " << usedRAM << endl;
 
-    // take the new app
+
     APP newAPP;
     cout << "enter new app name, RAM and score :";
     cin >> newAPP.name >> newAPP.RAM >> newAPP.score;
@@ -57,10 +57,10 @@ int main()
     {
         cout << "RAM is full" << endl;
 
-        // close apps until the new one fits
+    
         while (usedRAM + newAPP.RAM > totalRAM)
         {
-            // find the app with the lowest score
+            
             int lowest = 0;
             for (int i = 0; i < totalapps; i++)
             {
@@ -70,14 +70,14 @@ int main()
                 }
             }
 
-            // close it
+            
             cout << "least important app : " << list[lowest].name << endl;
             usedRAM = usedRAM - list[lowest].RAM;
             cout << "closed, used RAM is now : " << usedRAM << endl;
             list[lowest].RAM = 0;
             list[lowest].score = 999;
 
-            // show what is left in the RAM
+            
             cout << "RAM after deletion : [ ";
             for (int i = 0; i < totalapps; i++)
             {
@@ -89,12 +89,12 @@ int main()
             cout << "]" << endl;
         }
 
-        // open the new app
+    
         usedRAM = usedRAM + newAPP.RAM;
         cout << newAPP.name << " opened, used RAM : " << usedRAM << endl;
     }
 
-    // show the final result
+    
     cout << endl << "RAM : [ ";
     for (int i = 0; i < totalapps; i++)
     {
